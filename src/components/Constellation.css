@@ -1,0 +1,89 @@
+.constellation-container {
+  padding: 150px 5%;
+  background: var(--bg-color);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.constellation-header {
+  margin-bottom: 80px;
+}
+
+.constellation-graph {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  min-height: 600px;
+}
+
+.node-container {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.node-point {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: var(--accent-color);
+}
+
+.node-label {
+  padding: 8px 16px;
+  border-radius: 100px;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgba(46, 139, 87, 0.05);
+}
+
+.center-node {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 24px 40px;
+  border-radius: 100px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  z-index: 10;
+}
+
+/* Connecting lines simulated via CSS */
+.constellation-graph::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  height: 80%;
+  background-image: radial-gradient(circle at center, transparent 40%, rgba(46, 139, 87, 0.05) 41%, transparent 42%),
+                    radial-gradient(circle at center, transparent 60%, rgba(46, 139, 87, 0.05) 61%, transparent 62%);
+  border-radius: 50%;
+  z-index: 0;
+}
+
+@media (max-width: 768px) {
+  .constellation-graph {
+    min-height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+  .node-container {
+    position: relative;
+    top: auto !important;
+    left: auto !important;
+    transform: none;
+  }
+  .constellation-graph::before {
+    display: none;
+  }
+}

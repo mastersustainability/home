@@ -1,0 +1,141 @@
+.crisis-container {
+  padding: 120px 5%;
+  position: relative;
+  background-color: var(--bg-color);
+  overflow: visible;
+}
+
+.crisis-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.crisis-bg-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 50%, rgba(46, 139, 87, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.crisis-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.crisis-cards {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  perspective: 1000px;
+}
+
+.scenario-card {
+  flex: 1;
+  max-width: 420px;
+  padding: 48px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.scenario-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+}
+
+.card-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-bottom: 32px;
+  position: relative;
+}
+
+.card-indicator::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 50%;
+  background: inherit;
+  opacity: 0.3;
+  filter: blur(4px);
+}
+
+.card-indicator.warning {
+  background: #f59e0b;
+}
+
+.card-indicator.critical {
+  background: #d93025;
+}
+
+.scenario-card h3 {
+  font-size: 1.8rem;
+  font-weight: 400;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+  font-family: var(--font-secondary);
+  letter-spacing: -0.01em;
+}
+
+.scenario-card p {
+  color: var(--text-secondary);
+  line-height: 1.7;
+  font-weight: 300;
+  margin-bottom: 40px;
+  flex-grow: 1;
+}
+
+.card-metrics {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-top: 1px solid var(--glass-border);
+  padding-top: 24px;
+}
+
+.metric {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.metric span:first-child {
+  color: var(--text-muted);
+}
+
+.metric .value {
+  font-family: var(--font-secondary);
+  font-size: 1.1rem;
+  text-transform: none;
+  font-weight: 500;
+}
+
+.text-red { color: #ef4444; }
+.text-green { color: var(--accent-color); }
+
+@media (max-width: 1024px) {
+  .crisis-cards {
+    flex-wrap: wrap;
+  }
+}
